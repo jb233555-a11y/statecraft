@@ -214,3 +214,22 @@ jobs:
           packages-dir: release-packages/
           skip-existing: false
           attestations: true
+
+name: Codex Security
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  security-events: write
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: openai/codex-security@action-v0.17.0
