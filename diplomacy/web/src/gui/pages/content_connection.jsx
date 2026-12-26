@@ -80,12 +80,12 @@ export class ContentConnection extends React.Component {
     render() {
         const title = 'Connection';
         return (
-            <main>
+            <main className="statecraft-login">
                 <Helmet>
-                    <title>{title} | Diplomacy</title>
+                    <title>{title} | Statecraft</title>
                 </Helmet>
-                <Navigation title={title}/>
-                <ConnectionForm onSubmit={this.onSubmit}/>
+                <header className="statecraft-welcome"><span aria-hidden="true">✦</span><h1>STATECRAFT</h1><p>Strategy. Diplomacy. Conquest.</p></header>
+                <section className="statecraft-login-card"><h2>Enter the campaign</h2><ConnectionForm onSubmit={this.onSubmit}/></section>
             </main>
         );
     }
