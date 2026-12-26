@@ -28,6 +28,7 @@ class PostgresStore:
         self.lock = asyncio.Lock()
         self.connection = None
         self.generation = None
+        self.fenced = False
 
     async def connect(self):
         if self.connection is None or self.connection.closed:
@@ -57,6 +58,16 @@ class PostgresStore:
                     path = games / (name + '.json')
                 path.write_text(document, encoding='utf-8')
 
+    async def owns_writer(self):
+        if self.fenced or self.generation is None:
+            return False
+        async with self.lock:
+            db = await self.connect()
+            cursor = await db.execute('SELECT generation FROM statecraft_writer WHERE id=1')
+            row = await cursor.fetchone()
+            self.fenced = not row or row[0] != self.generation
+            return not self.fenced
+
     async def flush(self):
         """Serialize commits and retain newer changes made while awaiting PostgreSQL."""
         async with self.lock:
@@ -68,6 +79,7 @@ class PostgresStore:
                 async with db.transaction():
                     cursor = await db.execute('SELECT generation FROM statecraft_writer WHERE id=1 FOR UPDATE')
                     if (await cursor.fetchone())[0] != self.generation:
+                        self.fenced = True
                         raise ResponseException('Server restarted. Reload to reconnect.')
                     for name, document in batch.items():
                         if document is None:
