@@ -14,6 +14,7 @@
 //  You should have received a copy of the GNU Affero General Public License along
 //  with this program.  If not, see <https://www.gnu.org/licenses/>.
 // ==============================================================================
+import {socketPath} from "../utils/server";
 import React from 'react';
 import {Connection} from "../../diplomacy/client/connection";
 import {ConnectionForm} from "../forms/connection_form";
@@ -38,7 +39,9 @@ export class ContentConnection extends React.Component {
         if (this.connection) {
             this.connection.currentConnectionProcessing.stop();
         }
-        this.connection = new Connection(data.hostname, data.port, window.location.protocol.toLowerCase() === 'https:');
+        const secure = window.location.protocol === "https:";
+        const path = socketPath(window.location, data.hostname, data.port);
+        this.connection = new Connection(data.hostname, data.port, secure, path);
         this.connection.onReconnectionError = page.onReconnectionError;
         // Page is passed as logger object (with methods info(), error(), success()) when connecting.
         this.connection.connect(page)
