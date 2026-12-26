@@ -27,83 +27,37 @@ const MAP_IMAGES = {standard: standardMap, ancmed: ancmedMap, modern: modernMap,
 
 export class PanelChooseMap extends React.Component {
     render() {
-        const mapImg = MAP_IMAGES[this.props.params.map.svgName()];
-        const mapEntries = [];
-        let count = 0;
-        for (let mapInfo of Maps) {
-            ++count;
-            if (!mapInfo.variants) {
-                mapEntries.push(
-                    <div key={count} className="mb-1 d-flex flex-row">
-                        <button type="button"
-                                className="btn btn-secondary btn-sm flex-grow-1 mr-1"
-                                onMouseOver={() => this.props.onUpdateParams({map: mapInfo})}
-                                onClick={() => this.props.forward()}>
-                            {mapInfo.title}
-                        </button>
-                        <button type="button" className="btn btn-outline-secondary btn-sm" disabled={true}>
-                            <strong>+</strong>
-                        </button>
-                    </div>
-                );
-            } else {
-                const dropDownID = `collapse-${count}-${mapInfo.name}`;
-                const variants = mapInfo.variants.slice();
-                const defaultVariant = variants[0];
-                mapEntries.push(
-                    <div key={count}>
-                        <div className="mb-1 d-flex flex-row">
-                            <button type="button"
-                                    className="btn btn-secondary btn-sm flex-grow-1 mr-1"
-                                    onMouseOver={() => this.props.onUpdateParams({map: defaultVariant})}
-                                    onClick={() => this.props.forward()}>
-                                {mapInfo.title} ({defaultVariant.title})
-                            </button>
-                            <button type="button"
-                                    className="btn btn-outline-secondary btn-sm collapsed"
-                                    data-toggle="collapse"
-                                    data-target={`#${dropDownID}`}
-                                    aria-expanded={false}
-                                    aria-controls={dropDownID}>
-                                <span className="unroll"><strong>+</strong></span>
-                                <span className="roll"><strong>-</strong></span>
-                            </button>
-                        </div>
-                        <div className="collapse" id={dropDownID}>
-                            <div>
-                                {(() => {
-                                    const views = [];
-                                    for (let i = 1; i < variants.length; ++i) {
-                                        const variantInfo = variants[i];
-                                        views.push(
-                                            <div key={variantInfo.name} className="mb-1">
-                                                <button type="button"
-                                                        className="btn btn-outline-secondary btn-sm btn-block"
-                                                        onMouseOver={() => this.props.onUpdateParams({map: variantInfo})}
-                                                        onClick={() => this.props.forward()}>
-                                                    {variantInfo.title}
-                                                </button>
-                                            </div>
-                                        );
-                                    }
-                                    return views;
-                                })()}
-                            </div>
-                        </div>
-                    </div>
-                );
-            }
-        }
+        const selected = this.props.params.map;
+        const entries = Maps.flatMap(map => map.variants || [map])
+            .filter(map => this.props.availableMaps[map.name]);
+        const descriptions = {
+            standard: 'Seven powers compete for Europe in 1901.',
+            standard_advisor: 'Classic Europe with the Advisor portrait and a fleet in Rome.',
+            standard_fleet_rome: 'Classic rules with an Italian fleet in Rome.',
+            ancmed: 'Five ancient civilizations compete for the Mediterranean.',
+            modern: 'Ten powers compete in Europe in 1994.',
+            pure: 'A compact seven-power strategic contest.'
+        };
+        const active = entries.find(map => map.name === selected.name);
         return (
-            <FancyBox title={'Choose a map'} onClose={this.props.cancel}>
-                <div className="row panel-choose-map">
-                    <div className="col-md">
-                        <div className="map-list p-1 ml-0 ml-sm-1">
-                            {mapEntries}
-                        </div>
+            <FancyBox title={'Statecraft · Choose a campaign'} onClose={this.props.cancel}>
+                <div className="statecraft-map-picker">
+                    <div className="statecraft-map-options">
+                        {entries.map(map => (
+                            <button key={map.name} type="button"
+                                className={'statecraft-map-option' + (active === map ? ' selected' : '')}
+                                aria-pressed={active === map}
+                                onClick={() => this.props.onUpdateParams({map})}>
+                                <strong>{map.map && map.name !== 'standard' && map.name !== 'standard_advisor' ? map.map.title + ' · ' : ''}{map.title}</strong>
+                                <small>{descriptions[map.name] || 'Alternative starting conditions'}</small>
+                                <small>{this.props.availableMaps[map.name].powers.length} powers</small>
+                            </button>
+                        ))}
                     </div>
-                    <div className="col-md">
-                        <img className="img-fluid" src={mapImg} alt={this.props.params.map.title}/>
+                    <div className="statecraft-map-preview">
+                        {active && <img className="img-fluid" src={MAP_IMAGES[active.svgName()]} alt={active.title}/>}
+                        <button type="button" className="btn btn-primary btn-block mt-2"
+                            disabled={!active} onClick={() => this.props.forward()}>Continue →</button>
                     </div>
                 </div>
             </FancyBox>
