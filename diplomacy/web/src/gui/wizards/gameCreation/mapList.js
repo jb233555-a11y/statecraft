@@ -47,7 +47,8 @@ class MapInfo {
 
 export const Maps = [
     new MapInfo('standard', 'Standard', [
-        new VariantInfo('standard', 'Default'),
+        new VariantInfo('standard', 'Classic Diplomacy'),
+        new VariantInfo('standard_advisor', 'Classic – The Advisor'),
         new VariantInfo('standard_age_of_empires', 'Age of empires'),
         new VariantInfo('standard_age_of_empires_2', 'Age of empires II'),
         new VariantInfo('standard_fleet_rome', 'Fleet at Rome'),
