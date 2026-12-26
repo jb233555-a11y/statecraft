@@ -150,3 +150,27 @@
 @media(min-width:960px) { #tab-current-phase > .row { grid-template-columns:minmax(0,1fr) clamp(290px,25vw,380px); } }
 @media(max-width:1100px) { .statecraft-battlefield { grid-template-columns:minmax(0,1fr); } .statecraft-powers { display:flex; flex-wrap:wrap; gap:4px; } .statecraft-powers h3 { width:100%; margin:0; } .statecraft-power { flex:1 0 95px; } }
 @media(max-width:767px) { .game-board .map-frame { margin:0 0 8px; } .statecraft-power small { display:none; } .game-board .panel-orders > .bar { position:sticky; bottom:0; z-index:2; background:#20334e; } .game-board .panel-orders > .bar button { min-height:44px; } }
+
+/* Campaign headquarters and sign-in */
+.page:has(.statecraft-login), .page:has(.statecraft-lobby) { background:#142238; min-height:100vh; color:#e8edf5; }
+.statecraft-login { max-width:520px; margin:0 auto; padding:28px 16px; }
+.statecraft-welcome { text-align:center; padding:24px 0; }
+.statecraft-welcome > span { font-size:54px; color:#dfb76a; }
+.statecraft-welcome h1 { font: bold clamp(28px,7vw,44px) Georgia,serif; letter-spacing:.1em; color:#fff2d7; }
+.statecraft-welcome p { color:#b9c9dc; }
+.statecraft-login-card { background:#20334e; border:1px solid #52647d; border-radius:12px; padding:20px; }
+.statecraft-login-card h2 { font-size:20px; color:#ffe0a0; margin-bottom:18px; }
+.statecraft-login-card input { max-width:100%; }
+.statecraft-login-card button { min-height:44px; }
+.statecraft-lobby { padding:12px; }
+.statecraft-lobby > .title { background:#0c2043; color:#fff2d7; border-bottom:1px solid #b69757; padding:12px; }
+.statecraft-lobby-intro { padding:22px 4px 12px; }
+.statecraft-lobby-intro h1 { font: bold 26px Georgia,serif; color:#fff2d7; }
+.statecraft-lobby-intro p { color:#c4d0df; }
+.statecraft-lobby .statecraft-new-game { background:#d6b36d; border-color:#d6b36d; color:#142238; min-height:44px; }
+.statecraft-lobby .table { color:#e8edf5; background:#1c2d45; }
+.statecraft-lobby .table caption { color:#c4d0df; }
+.statecraft-lobby .nav-link { color:#e8edf5; }
+.statecraft-lobby .nav-link.active { background:#243955; color:#ffe0a0; }
+.statecraft-lobby .tab { overflow-x:auto; }
+@media(max-width:767px) { .statecraft-login { padding:12px; } .statecraft-login-card { padding:12px; } .statecraft-lobby > .title { margin:0; } .statecraft-lobby .table { min-width:650px; } .statecraft-lobby { overflow-x:auto; } }
