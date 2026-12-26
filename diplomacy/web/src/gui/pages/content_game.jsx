@@ -26,6 +26,7 @@ import {PowerOrderCreationForm} from "../forms/power_order_creation_form";
 import {MessageForm} from "../forms/message_form";
 import {UTILS} from "../../diplomacy/utils/utils";
 import {Message} from "../../diplomacy/engine/message";
+import {MapViewport} from "../components/map_viewport";
 import {PowerOrders} from "../components/power_orders";
 import {MessageView} from "../components/message_view";
 import {STRINGS} from "../../diplomacy/utils/strings";
@@ -971,7 +972,7 @@ export class ContentGame extends React.Component {
     renderMapForResults(gameEngine, showOrders) {
         const Map = getMapComponent(gameEngine.map_name);
         return (
-            <div id="past-map" key="past-map">
+            <MapViewport id="past-map" key="past-map">
                 <Map game={gameEngine}
                      showAbbreviations={this.state.showAbbreviations}
                      mapData={new MapData(this.getMapInfo(gameEngine.map_name), gameEngine)}
@@ -979,14 +980,14 @@ export class ContentGame extends React.Component {
                      orders={(showOrders && gameEngine.order_history.contains(gameEngine.phase) && gameEngine.order_history.get(gameEngine.phase)) || null}
                      onHover={showOrders ? this.displayLocationOrders : null}
                      onSelectVia={this.onSelectVia}/>
-            </div>
+            </MapViewport>
         );
     }
 
     renderMapForMessages(gameEngine, showOrders) {
         const Map = getMapComponent(gameEngine.map_name);
         return (
-            <div id="messages-map" key="messages-map">
+            <MapViewport id="messages-map" key="messages-map">
                 <Map game={gameEngine}
                      showAbbreviations={this.state.showAbbreviations}
                      mapData={new MapData(this.getMapInfo(gameEngine.map_name), gameEngine)}
@@ -994,7 +995,7 @@ export class ContentGame extends React.Component {
                      orders={(showOrders && gameEngine.order_history.contains(gameEngine.phase) && gameEngine.order_history.get(gameEngine.phase)) || null}
                      onHover={showOrders ? this.displayLocationOrders : null}
                      onSelectVia={this.onSelectVia}/>
-            </div>
+            </MapViewport>
         );
     }
 
@@ -1010,7 +1011,7 @@ export class ContentGame extends React.Component {
             }
         }
         return (
-            <div id="current-map" key="current-map">
+            <MapViewport id="current-map" key="current-map">
                 <Map game={gameEngine}
                      showAbbreviations={this.state.showAbbreviations}
                      mapData={new MapData(this.getMapInfo(gameEngine.map_name), gameEngine)}
@@ -1021,7 +1022,7 @@ export class ContentGame extends React.Component {
                      orders={orders}
                      onSelectLocation={this.onSelectLocation}
                      onSelectVia={this.onSelectVia}/>
-            </div>
+            </MapViewport>
         );
     }
 

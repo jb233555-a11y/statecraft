@@ -80,7 +80,7 @@ export class Table extends React.Component {
     static getBodyRow(header, row, rowIndex, wrapper) {
         const wrapped = wrapper(row);
         return (<tr key={rowIndex}>
-            {header.map((headerColumn, colIndex) => <td className={'align-middle'}
+            {header.map((headerColumn, colIndex) => <td data-label={headerColumn[2]} className={'align-middle'}
                                                         key={colIndex}>{wrapped.get(headerColumn[1])}</td>)}
         </tr>);
     }

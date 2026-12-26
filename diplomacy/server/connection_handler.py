@@ -120,6 +120,8 @@ class ConnectionHandler(WebSocketHandler):
                     self.server.users.attach_connection_handler(request.token, self)
 
                 response = yield request_managers.handle_request(self.server, request, self)
+                if getattr(self.server, "store", None):
+                    yield gen.convert_yielded(self.server.store.flush())
                 if response is None:
                     response = responses.Ok(request_id=request.request_id)
 

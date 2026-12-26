@@ -406,6 +406,12 @@ class Server:
         LOGGER.debug('Processing game %s (status %s).', server_game.game_id, server_game.status)
         previous_phase_data, current_phase_data, kicked_powers = server_game.process()
         self.save_game(server_game)
+        if getattr(self, "store", None):
+            try:
+                yield gen.convert_yielded(self.store.flush())
+            except exceptions.ResponseException:
+                # Keep the scheduler alive. The store retains the pending snapshot.
+                LOGGER.exception('Could not persist processed phase')
 
         if previous_phase_data is None and kicked_powers is None:
             # Game must be unscheduled immediately.

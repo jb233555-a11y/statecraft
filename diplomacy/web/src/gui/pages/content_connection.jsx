@@ -58,18 +58,14 @@ export class ContentConnection extends React.Component {
                         for (let mapName of Object.keys(availableMaps))
                             availableMaps[mapName].powers.sort();
                         page.availableMaps = availableMaps;
-                        const userGameIndices = DipStorage.getUserGames(page.channel.username);
-                        if (userGameIndices && userGameIndices.length) {
-                            return page.channel.getGamesInfo({games: userGameIndices});
-                        } else {
-                            return null;
-                        }
+                        // Include controlled games even on a phone with no local bookmarks.
+                        const saved = new Set(DipStorage.getUserGames(page.channel.username) || []);
+                        return page.channel.listGames({include_protected: true})
+                            .then(games => games.filter(game => saved.has(game.game_id)
+                                || (game.controlled_powers && game.controlled_powers.length)));
                     })
-                    .then((gamesInfo) => {
-                        if (gamesInfo) {
-                            page.success('Found ' + gamesInfo.length + ' user games.');
-                            page.updateMyGames(gamesInfo);
-                        }
+                    .then(games => page.updateMyGames(games))
+                    .then(() => {
                         page.loadGames({success: `Account ${data.username} connected.`});
                     })
                     .catch((error) => {

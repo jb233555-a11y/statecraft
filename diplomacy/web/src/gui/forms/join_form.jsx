@@ -64,7 +64,7 @@ export class JoinForm extends React.Component {
                                onChange={onChange}/>
                     </div>
                 ) : ''}
-                {Forms.createSubmit('join', false, onSubmit)}
+                {Forms.createSubmit(this.props.powers && this.props.powers.includes(this.state[this.getPowerNameID()]) ? 'Resume' : 'join', false, onSubmit)}
             </form>
         );
     }

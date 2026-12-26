@@ -432,3 +432,76 @@ button.collapsed .roll {
 /** Page login. **/
 /** Page games. **/
 /** Page game. **/
+
+.map-controls { display: none; }
+@media (max-width: 767px) {
+    .top-msg .no-msg { display: none; }
+    .top-msg .with-msg { padding: 5px 12px; font-size: .875rem; }
+    .page > main > .title { overflow-wrap: anywhere; font-size: .92rem; }
+    .page .btn, .page .nav-link, .page .form-control { min-height: 44px; }
+    .page .form-control { font-size: 16px; }
+    .map-frame { margin: 0 -10px 14px; }
+    .map-controls {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px;
+        border-radius: 10px 10px 0 0;
+        background: #18344a;
+        color: white;
+    }
+    .map-controls span { margin: 0 auto 0 6px; font-size: .85rem; }
+    .map-controls button {
+        height: 44px;
+        min-width: 44px;
+        font-weight: 600;
+        border: 0;
+        border-radius: 6px;
+        background: #eef6fa;
+        color: #16364b;
+    }
+    .map-controls button:disabled { opacity: .55; }
+    .map-scroll { overflow: auto; max-height: 55vh; }
+    .map-scroll > div { width: var(--map-width); }
+    .power-actions-form { display: flex; flex-wrap: wrap; gap: 5px; }
+    .power-actions-form .form-check-inline {
+        margin: 0;
+        padding-left: 6px;
+        background: #eef3f7;
+        border-radius: 6px;
+    }
+    .power-actions-form label { display: flex; align-items: center; min-height: 44px; padding-right: 6px; }
+    .power-actions-form .form-check-inline:has(:checked) { box-shadow: inset 0 0 0 2px #176098; }
+    .panel-orders > .bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .panel-orders > .bar > strong { display: none; }
+    .panel-orders > .bar .btn { margin: 0; flex: auto; padding: 6px; }
+    .panel-orders > .bar .btn-primary { background: #10624f; border-color: #10624f; }
+    :is(#tab-my-games, #tab-games-find) :is(table, tbody, caption) { display: block; }
+    :is(#tab-my-games, #tab-games-find) thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    :is(#tab-my-games, #tab-games-find) tbody tr {
+        display: block;
+        background: white;
+        border: 1px solid #c7d5df;
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+    :is(#tab-my-games, #tab-games-find) td {
+        display: grid;
+        grid-template-columns: 30% minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
+    :is(#tab-my-games, #tab-games-find) td::before { content: attr(data-label); color: #456277; font-size: .85rem; }
+    :is(#tab-my-games, #tab-games-find) td:first-child { background: #edf4fa; border: 0; }
+    :is(#tab-my-games, #tab-games-find) td:empty { display: none; }
+}
+
+@media (max-width: 767px) {
+    .title .align-self-center > strong + button { margin-left: 10px; }
+    .title .dropdown-toggle { max-width: 100%; white-space: normal; }
+    :is(#tab-my-games, #tab-games-find) td > * { grid-column: 2; min-width: 0; }
+    :is(#tab-my-games, #tab-games-find) td[data-label="Players/Expected"]::before { content: "Players"; }
+    :is(#tab-my-games, #tab-games-find) td .form-group { margin-bottom: 8px; }
+    :is(#tab-my-games, #tab-games-find) td .custom-select { width: 100%; margin-left: 0 !important; min-height: 44px; }
+}

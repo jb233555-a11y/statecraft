@@ -165,6 +165,8 @@ def on_create_game(server, request, connection_handler):
 
     server.save_game(server_game)
 
+    # A status notification can arrive before the client registers its game.
+    client_game.set_status(server_game.status)
     return responses.DataGame(data=client_game, request_id=request.request_id)
 
 def on_delete_account(server, request, connection_handler):
@@ -522,6 +524,8 @@ def on_join_game(server, request, connection_handler):
     # Require game disk backup.
     server.save_game(server_game)
 
+    # A status notification can arrive before the client registers its game.
+    client_game.set_status(server_game.status)
     return responses.DataGame(data=client_game, request_id=request.request_id)
 
 def on_join_powers(server, request, connection_handler):
