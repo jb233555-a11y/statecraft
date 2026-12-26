@@ -82,7 +82,7 @@ from diplomacy.server.notifier import Notifier
 from diplomacy.server.scheduler import Scheduler
 from diplomacy.server.server_game import ServerGame
 from diplomacy.server.users import Users
-from diplomacy.engine.map import Map
+from diplomacy.engine.map import MAP_CACHE, Map
 from diplomacy.utils import common, exceptions, strings, constants
 
 LOGGER = logging.getLogger(__name__)
@@ -303,7 +303,8 @@ class Server:
                 map_name = filename[:-4]
                 if map_name not in self.available_maps or map_mtime > self.maps_mtime:
                     # Either it's a new map file or map file was modified.
-                    available_map = Map(map_name)
+                    # Listing maps only needs metadata. Compute convoy paths when a game uses the map.
+                    available_map = MAP_CACHE.get(map_name) or Map(map_name, use_cache=False)
                     self.available_maps[map_name] = {
                         'powers': list(available_map.powers),
                         'supply_centers': list(available_map.scs),

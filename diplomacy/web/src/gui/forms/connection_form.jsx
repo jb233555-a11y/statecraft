@@ -14,6 +14,7 @@
 //  You should have received a copy of the GNU Affero General Public License along
 //  with this program.  If not, see <https://www.gnu.org/licenses/>.
 // ==============================================================================
+import {pagePort} from "../utils/server";
 import React from 'react';
 import {Forms} from "../components/forms";
 import {UTILS} from "../../diplomacy/utils/utils";
@@ -44,7 +45,7 @@ export class ConnectionForm extends React.Component {
     initState() {
         return {
             hostname: window.location.hostname,
-            port: (window.location.protocol.toLowerCase() === 'https:') ? 8433 : 8432,
+            port: pagePort(window.location),
             username: '',
             password: '',
             showServerFields: false

@@ -23,6 +23,7 @@ import pytest
 
 import diplomacy
 from diplomacy import Server
+from diplomacy.engine import map as game_map
 from diplomacy.utils import constants, exceptions
 
 
@@ -71,10 +72,15 @@ def test_run_forwards_server_dir_and_port(monkeypatch, tmp_path, option, port_ar
     ]
 
 
-def test_server_creates_data_under_missing_server_dir(tmp_path, server_cache):
+def test_server_creates_data_under_missing_server_dir(tmp_path, server_cache, monkeypatch):
     """ Create a missing server directory and reuse the cached server. """
+    # A fresh server should list maps even without a writable convoy cache.
+    monkeypatch.setattr(game_map, 'MAP_CACHE', {})
+    monkeypatch.setattr(game_map, 'CONVOYS_PATH_CACHE', {})
+    monkeypatch.setattr(game_map, 'add_to_cache', lambda name: pytest.fail('Generated convoys for ' + name))
     server_dir = tmp_path / 'missing' / 'nested' / 'server'
     server = Server(server_dir=str(server_dir))
+    assert 'FRANCE' in server.available_maps['standard']['powers']
     assert server_dir.is_dir()
     assert server.data_path == str(server_dir / 'data')
     assert server.games_path == str(server_dir / 'data' / 'games')

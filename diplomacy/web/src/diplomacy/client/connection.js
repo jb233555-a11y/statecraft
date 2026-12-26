@@ -200,7 +200,8 @@ class ConnectionProcessing {
 
 /** Class Connection (like Python class diplomacy.client.connection.Connection). **/
 export class Connection {
-    constructor(hostname, port, useSSL) {
+    constructor(hostname, port, useSSL, path = '') {
+        this.path = path;
         if (useSSL)
             Diplog.info(`Using SSL.`);
         this.protocol = useSSL ? 'wss' : 'ws';
@@ -230,7 +231,7 @@ export class Connection {
     }
 
     getUrl() {
-        return this.protocol + '://' + this.hostname + ':' + this.port;
+        return this.protocol + '://' + this.hostname + ':' + this.port + this.path;
     }
 
     onSocketMessage(messageEvent) {

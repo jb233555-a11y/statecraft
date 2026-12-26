@@ -112,6 +112,24 @@ python -m diplomacy.server.run
 The web interface will be accessible at http://localhost:3000. The development server uses
 that port strictly and fails if it is already in use.
 
+In Codespaces, the dev container installs dependencies and starts both services.
+Open the private forwarded URL for port 3000 and leave the server settings at
+their defaults. Vite forwards WebSocket upgrades from `/ws` to the Python
+server at `127.0.0.1:8432/`. HTTPS pages use WSS. Only port 3000 needs forwarding.
+Startup logs are in `/tmp/statecraft/`. Run `bash .devcontainer/start.sh` from the
+repository root to restart stopped services.
+
+The container runs a basic opponent for unclaimed powers on Standard maps.
+Choose Standard and one human to play solo. The client selects random orders
+from the engine and favors moves, builds and retreats. Other maps need human
+players or a compatible external client. Set `STATECRAFT_BOTS=0` before startup
+to leave the Standard bot queue for an external client.
+
+When serving the built files separately, configure the same `/ws` reverse proxy
+with WebSocket upgrades and preserve the original Host header for origin checks.
+Choosing another hostname or port in server settings connects directly to that
+server's root WebSocket endpoint.
+
 From `diplomacy/web`, run `npm test -- --runInBand` for the Jest tests,
 `npm run lint` for ESLint, and `npm run build` to create the production site in `build/`.
 Use `npm run preview` to preview that build locally (not as a production server).
