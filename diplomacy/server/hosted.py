@@ -21,8 +21,17 @@ from diplomacy.utils.common import hash_password
 class Health(RequestHandler):
     """Report readiness after the game server starts."""
 
-    def get(self):
-        self.write('ok')
+    def initialize(self, server):
+        self.server = server
+
+    async def get(self):
+        store = getattr(self.server, 'store', None)
+        try:
+            ready = store is None or await store.owns_writer()
+        except Exception:
+            ready = False
+        self.set_status(200 if ready else 503)
+        self.write('ok' if ready else 'not ready')
 
 
 async def main():
@@ -50,16 +59,16 @@ async def main():
     private_port = int(os.environ.get('STATECRAFT_BOT_PORT', constants.DEFAULT_PORT))
     server.start(port=private_port, address='127.0.0.1')
     app = Application([
-        (r'/healthz', Health),
+        (r'/healthz', Health, {'server': server}),
         (r'/ws', ConnectionHandler, {'server': server}),
         (r'/(.*)', StaticFileHandler, {'path': str(build), 'default_filename': 'index.html'}),
     ], websocket_ping_interval=30, websocket_ping_timeout=30)
-    app.listen(int(os.environ.get('PORT', '10000')), address='0.0.0.0')
+    listener = app.listen(int(os.environ.get('PORT', '10000')), address='0.0.0.0')
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(sig, stop.set)
-    bot = asyncio.create_task(play(bot_password, private_port))
+    bot = asyncio.ensure_future(play(bot_password, private_port))
     stopping = asyncio.create_task(stop.wait())
     try:
         done, _ = await asyncio.wait((bot, stopping), return_when=asyncio.FIRST_COMPLETED)
@@ -70,6 +79,7 @@ async def main():
                 LOGGER.warning('Bot disconnected; awaiting shutdown rather than reclaiming database ownership')
                 await stopping
     finally:
+        listener.stop()
         bot.cancel()
         stopping.cancel()
         await asyncio.gather(bot, stopping, return_exceptions=True)
