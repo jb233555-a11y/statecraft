@@ -101,7 +101,7 @@ export class ContentGames extends React.Component {
     gameCreationButton() {
         return (
             <button type="button"
-                    className="btn btn-danger btn-sm mx-0 mx-sm-4"
+                    className="btn btn-primary statecraft-new-game mx-0 mx-sm-4"
                     onClick={() => this.getPage().dialog(onClose => (
                         <GameCreationWizard availableMaps={this.getPage().availableMaps}
                                             onCancel={onClose}
@@ -111,13 +111,13 @@ export class ContentGames extends React.Component {
                                                 this.onCreate(form);
                                             }}/>
                     ))}>
-                <strong>create a game</strong>
+                <strong>New campaign</strong>
             </button>
         );
     }
 
     render() {
-        const title = 'Games';
+        const title = 'Statecraft';
         const page = this.getPage();
         const navigation = [
             ['load a game from disk', page.loadGameFromDisk],
@@ -129,12 +129,13 @@ export class ContentGames extends React.Component {
         gamesFound.sort((a, b) => b.timestamp_created - a.timestamp_created);
         const tab = this.state.tab ? this.state.tab : (myGames.length ? 'my-games' : 'find');
         return (
-            <main>
+            <main className="statecraft-lobby">
                 <Helmet>
-                    <title>{title} | Diplomacy</title>
+                    <title>{title} | Statecraft</title>
                 </Helmet>
                 <Navigation title={title} afterTitle={this.gameCreationButton()}
                             username={page.channel.username} navigation={navigation}/>
+                <section className="statecraft-lobby-intro"><h1>Campaign headquarters</h1><p>Resume a campaign or create a new one.</p></section>
                 <Tabs menu={['find', 'my-games']} titles={['Find', 'My Games']}
                       onChange={this.changeTab} active={tab}>
                     {tab === 'find' ? (
