@@ -36,7 +36,7 @@ export class GameCreationWizard extends React.Component {
             deadline: 0,
             registration_password: '',
 
-            map: Maps[0],
+            map: Maps[0].variants[0],
             no_press: false
         };
         this.backward = this.backward.bind(this);
@@ -85,6 +85,7 @@ export class GameCreationWizard extends React.Component {
             case Panels.CHOOSE_MAP:
                 return <PanelChooseMap forward={this.forward}
                                        params={this.state}
+                                       availableMaps={this.props.availableMaps}
                                        onUpdateParams={this.updateParams}
                                        cancel={this.props.onCancel}/>;
             case Panels.CHOOSE_PLAYERS:
