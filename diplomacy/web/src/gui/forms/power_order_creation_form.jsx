@@ -96,7 +96,10 @@ export class PowerOrderCreationForm extends React.Component {
                         this.props.onSetWaitFlag,
                         (this.props.power.wait ? 'success' : 'danger')
                     )}
-                    {votes}
+                    {votes.length > 0 && <details className="draw-controls">
+                        <summary>Draw</summary>
+                        <div>{votes}</div>
+                    </details>}
                     <HotKey keys={['escape']} onKeysPressed={onReset}/>
                     {this.props.orderTypes.map(letter => (
                         <HotKey key={letter} keys={[letter.toLowerCase()]}

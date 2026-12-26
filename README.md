@@ -10,12 +10,27 @@ The Blueprint creates one **Free** Python web service from `master`. Check the
 plan and workspace usage limits before deploying. Render serves HTTPS and WSS
 at the same URL. Pushes to the linked branch trigger a new deployment.
 
-**Use this for temporary games.** Render's free filesystem loses local accounts
+**Without DATABASE_URL, games are temporary.** Render's free filesystem loses local accounts
 and saves on restart, redeploy or idle spin-down (after 15 minutes without
 traffic). Use a unique game password. Anyone with the public URL can register.
 Choose Standard and one human player for a game with six basic opponents.
 
-To reproduce locally, install `requirements.txt`, build the frontend as described
+For persistent accounts and games, use one web instance and a dedicated
+PostgreSQL database, for example Neon Free. In Render's **Environment** settings,
+set `DATABASE_URL` to the private PostgreSQL connection string including
+`sslmode=require`. Keep credentials out of the repository and frontend.
+Save and deploy. This requires permission to create tables. Check the provider's
+free storage and compute limits. Database backups remain a separate concern.
+
+The first database deployment starts with an empty lobby. It cannot recover
+temporary games from an earlier Render container. Finish those games before
+redeploying. Once enabled, keep the variable set. Failed database startup stops
+the service instead of starting an empty lobby. The latest server takes over
+writing, so reconnect after deployments. After signing in on another device,
+open **My Games**, select your power, and tap **Resume**. Submitted orders
+and messages are saved. Draft orders and observer bookmarks stay in the browser.
+
+To reproduce locally, install `requirements-hosted.txt`, build the frontend as described
 below and run `python -m diplomacy.server.hosted` from the repository root.
 The public listener uses `PORT` (default 10000), with `/ws` for game traffic and
 `/healthz` for health checks. The internal bot connection uses loopback port

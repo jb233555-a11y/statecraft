@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import secrets
 
+from tornado.ioloop import PeriodicCallback
 from tornado.web import Application, RequestHandler, StaticFileHandler
 
 from diplomacy import Server
@@ -25,10 +26,19 @@ async def main():
     build = Path(__file__).resolve().parents[1] / 'web' / 'build'
     if not (build / 'index.html').is_file():
         raise RuntimeError('Build diplomacy/web before launching the hosted server')
-    server = Server(server_dir=os.environ.get('STATECRAFT_DATA_DIR', 'hosted-data'))
+    if os.environ.get("DATABASE_URL"):
+        from diplomacy.server.postgres import restore_server
+        server = await restore_server(os.environ["DATABASE_URL"])
+    else:
+        server = Server(server_dir=os.environ.get("STATECRAFT_DATA_DIR", "hosted-data"))
     bot_password = secrets.token_urlsafe(32)
     server.users.get_user('admin').password_hash = hash_password(secrets.token_urlsafe(32))
     server.users.get_user(constants.PRIVATE_BOT_USERNAME).password_hash = hash_password(bot_password)
+    if getattr(server, "store", None):
+        server.save_data()
+        await server.store.flush()
+        # Retry pending writes after transient failures even with no connected players.
+        PeriodicCallback(server.store.flush, 10000).start()
     private_port = int(os.environ.get('STATECRAFT_BOT_PORT', constants.DEFAULT_PORT))
     server.start(port=private_port, address='127.0.0.1')
     app = Application([

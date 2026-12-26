@@ -5,7 +5,7 @@ services:
     plan: free
     branch: master
     autoDeployTrigger: commit
-    buildCommand: pip install -r requirements.txt && npm --prefix diplomacy/web ci --include=dev && npm --prefix diplomacy/web run build
+    buildCommand: pip install -r requirements-hosted.txt && npm --prefix diplomacy/web ci --include=dev && npm --prefix diplomacy/web run build
     startCommand: python -m diplomacy.server.hosted
     healthCheckPath: /healthz
     envVars:
