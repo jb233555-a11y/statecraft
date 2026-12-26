@@ -2,6 +2,27 @@
 
 This project contains an open-source DATC-compliant Diplomacy game engine, a client-server architecture for network play, a web interface to play against bots and to visualize games, and a DAIDE-compatible adapter to connect DAIDE bots to the server.
 
+### Run Statecraft on Render
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/jb233555-a11y/statecraft)
+
+The Blueprint creates one **Free** Python web service from `master`. Check the
+plan and workspace usage limits before deploying. Render serves HTTPS and WSS
+at the same URL. Pushes to the linked branch trigger a new deployment.
+
+**Use this for temporary games.** Render's free filesystem loses local accounts
+and saves on restart, redeploy or idle spin-down (after 15 minutes without
+traffic). Use a unique game password. Anyone with the public URL can register.
+Choose Standard and one human player for a game with six basic opponents.
+
+To reproduce locally, install `requirements.txt`, build the frontend as described
+below and run `python -m diplomacy.server.hosted` from the repository root.
+The public listener uses `PORT` (default 10000), with `/ws` for game traffic and
+`/healthz` for health checks. The internal bot connection uses loopback port
+8432 (override with `STATECRAFT_BOT_PORT`). Hosted games use a separate
+`hosted-data/` directory. The hosted process randomizes the default admin
+and bot passwords at startup.
+
 <p align="center">
   <img width="500" src="docs/images/map_overview.png" alt="Diplomacy Map Overview">
 </p>

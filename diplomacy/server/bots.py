@@ -26,9 +26,9 @@ def choose_orders(game, name):
     return orders
 
 
-async def play():
-    connection = await connect('127.0.0.1', constants.DEFAULT_PORT)
-    channel = await connection.authenticate(constants.PRIVATE_BOT_USERNAME, constants.PRIVATE_BOT_PASSWORD)
+async def play(password=constants.PRIVATE_BOT_PASSWORD, port=constants.DEFAULT_PORT):
+    connection = await connect('127.0.0.1', port)
+    channel = await connection.authenticate(constants.PRIVATE_BOT_USERNAME, password)
     # The client keeps weak references. Retain active games for phase notifications.
     games = {}
     while True:

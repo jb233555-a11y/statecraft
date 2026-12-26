@@ -478,11 +478,12 @@ class Server:
         signal.signal(signal.SIGINT, self.interruption_handler.handler)
         atexit.register(self.backup_now)
 
-    def start(self, port=None, io_loop=None):
+    def start(self, port=None, io_loop=None, address=''):
         """ Start server if not yet started. Raise an exception if server is already started.
 
             :param port: (optional) port where server must run. If not provided,
                 try to start on a random selected port. Use property `port` to get current server port.
+            :param address: optional interface to bind to, default all interfaces.
             :param io_loop: (optional) tornado IO lopp where server must run. If not provided, get
                 default IO loop instance (tornado.ioloop.IOLoop.instance()).
         """
@@ -504,7 +505,7 @@ class Server:
         }
         self.backend = _ServerBackend()
         self.backend.application = tornado.web.Application(handlers, **settings)
-        self.backend.http_server = self.backend.application.listen(port)
+        self.backend.http_server = self.backend.application.listen(port, address=address)
         self.backend.io_loop = io_loop
         self.backend.port = port
         self.set_tasks(io_loop)
