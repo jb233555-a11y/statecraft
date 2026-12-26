@@ -1191,7 +1191,21 @@ export class ContentGame extends React.Component {
             <Tab id={'tab-current-phase'} display={toDisplay}>
                 <Row>
                     <div className={'col-xl'}>
-                        {this.renderMapForCurrent(engine, powerName, orderType, orderPath)}
+                        <div className="statecraft-battlefield">
+                            <aside className="statecraft-powers" aria-label="Power standings">
+                                <h3>Players</h3>
+                                {powerNames.map(name => {
+                                    const power = engine.powers[name];
+                                    const units = power.units || [];
+                                    return <div key={name} className={'statecraft-power ' + name.toLowerCase() + (name === powerName ? ' selected' : '')}>
+                                        <span className="statecraft-power-dot"/>
+                                        <span>{name}<small>{units.filter(unit => unit.startsWith('A ')).length} armies · {units.filter(unit => unit.startsWith('F ')).length} fleets</small></span>
+                                        <b title="Supply centers">{power.centers.length}</b>
+                                    </div>;
+                                })}
+                            </aside>
+                            {this.renderMapForCurrent(engine, powerName, orderType, orderPath)}
+                        </div>
                     </div>
                     <div className={'col-xl'}>
                         {/* Orders. */}
@@ -1353,7 +1367,7 @@ export class ContentGame extends React.Component {
         return (
             <main className="game-board">
                 <Helmet>
-                    <title>{title} | Diplomacy</title>
+                    <title>{title} | Statecraft</title>
                 </Helmet>
                 <Navigation title="Statecraft"
                             afterTitle={navAfterTitle}
