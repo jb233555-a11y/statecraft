@@ -46,14 +46,29 @@ async def main():
         asyncio.to_thread(hash_password, bot_password))
     if os.environ.get("DATABASE_URL"):
         from diplomacy.server.postgres import restore_server
-        server = await restore_server(os.environ["DATABASE_URL"])
+        # During migration the legacy instance may restart and claim a newer generation.
+        # Restore a fresh snapshot on each retry; never flush a stale snapshot.
+        from diplomacy.utils.exceptions import ResponseException
+        for attempt in range(8):
+            server = await restore_server(os.environ["DATABASE_URL"])
+            server.users.get_user('admin').password_hash = admin_hash
+            server.users.get_user(constants.PRIVATE_BOT_USERNAME).password_hash = bot_hash
+            server.save_data()
+            try:
+                await server.store.flush()
+                break
+            except ResponseException:
+                await server.store.connection.close()
+                server.working_directory.cleanup()
+                if attempt == 7:
+                    raise
+                await asyncio.sleep(2)
     else:
         server = Server(server_dir=os.environ.get("STATECRAFT_DATA_DIR", "hosted-data"))
     server.users.get_user('admin').password_hash = admin_hash
     server.users.get_user(constants.PRIVATE_BOT_USERNAME).password_hash = bot_hash
     if getattr(server, "store", None):
-        server.save_data()
-        await server.store.flush()
+        # Initial database flush completed during restore above.
         # Retry pending writes after transient failures even with no connected players.
         PeriodicCallback(server.store.flush, 10000).start()
     private_port = int(os.environ.get('STATECRAFT_BOT_PORT', constants.DEFAULT_PORT))
