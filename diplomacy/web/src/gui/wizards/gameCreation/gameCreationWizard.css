@@ -29,3 +29,12 @@
     border: 1px solid gray;
     height: 100%;
 }
+
+.statecraft-map-picker { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:16px; padding:12px; background:#14243b; color:#f3e9d3; border-radius:8px; }
+.statecraft-map-options { display:grid; gap:8px; align-content:start; }
+.statecraft-map-option { text-align:left; border:1px solid #50627b; background:#20344f; color:#fff; padding:10px; border-radius:6px; min-height:48px; }
+.statecraft-map-option.selected { border:2px solid #d6ad60; background:#304866; }
+.statecraft-map-option small { display:block; color:#d9e2ee; }
+.statecraft-map-preview img { background:#e8ddc6; border-radius:5px; width:100%; }
+.game-creation-wizard .d-flex.flex-row { flex-wrap:wrap; gap:6px; }
+@media(max-width:700px) { .game-creation-wizard .fancy-box { width:94vw; height:85vh; } .statecraft-map-picker { grid-template-columns:1fr; } .statecraft-map-preview { grid-row:1; } .statecraft-map-preview img { max-height:30vh; object-fit:contain; } .game-creation-wizard button { min-height:44px; } }
