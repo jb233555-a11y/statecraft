@@ -116,3 +116,37 @@
     .game-board .panel-orders { margin:0 -9px; }
     .game-board .power-actions-form .form-check-label { padding:5px 7px; }
 }
+
+/* Statecraft campaign theme */
+.game-board { --ink:#e8edf5; --teal:#d6b36d; --line:#42536d; }
+.page:has(.game-board) { background:#142238; }
+.game-board > .title.row { background:#0c2043; border-bottom:1px solid #b69757; }
+.game-board .title > .col > strong { color:#fff2d7; letter-spacing:.06em; text-transform:uppercase; }
+.game-board .title > .col > strong::before { content:'✦'; color:#dfb76a; margin-right:9px; }
+.game-board .board-status { color:#8bd4a0; }
+.game-board .center-counts span { color:#172438; }
+.game-board .nav-link { color:#dce6f4; }
+.game-board .nav-link.active { background:#243955; color:#ffe0a0; border-color:#d6b36d; }
+.game-board .map-frame { background:#78a5d6; border-color:#506b8c; min-width:0; }
+.game-board .map-controls { background:#20334e; color:#e8edf5; }
+.game-board .map-controls button { color:#fff; background:#304765; border-color:#637b9a; }
+.SvgStandard #MapLayer path { stroke:#fff1d5; stroke-width:1.8; fill:var(--land,#e9d7b1); }
+.SvgStandard #MapLayer .water, .SvgStandard .currentnoterect { fill:#78a5d6; }
+.SvgStandard #MapLayer .neutral { fill:#e9d7b1; }
+.game-board .panel-orders { color:#e8edf5; background:#1c2d45; }
+.game-board .orders-heading { background:#0c2043; color:#ffe0a0; }
+.game-board .panel-orders .table { color:#e8edf5; }
+.game-board .panel-orders .btn-primary { color:#182438; }
+.game-board .power-actions-form .form-check-inline { color:#24344b; }
+.game-board .power-actions-form .form-check-inline:has(:checked) { color:#172438; }
+.statecraft-battlefield { display:grid; grid-template-columns:145px minmax(0,1fr); gap:8px; }
+.statecraft-powers { background:#1c2d45; border:1px solid #42536d; border-radius:5px; padding:10px 6px; align-self:start; }
+.statecraft-powers h3 { font-size:15px; margin:0 4px 10px; color:#f4e4c6; }
+.statecraft-power { display:flex; align-items:center; gap:6px; padding:7px 4px; font-size:11px; border-radius:4px; }
+.statecraft-power.selected { background:#245b4b; }
+.statecraft-power-dot { flex:none; width:11px; height:11px; border-radius:50%; background:var(--piece,#d6b36d); }
+.statecraft-power small { display:block; font-size:10px; color:#c4d0df; }
+.statecraft-power b { margin-left:auto; color:#ffe0a0; }
+@media(min-width:960px) { #tab-current-phase > .row { grid-template-columns:minmax(0,1fr) clamp(290px,25vw,380px); } }
+@media(max-width:1100px) { .statecraft-battlefield { grid-template-columns:minmax(0,1fr); } .statecraft-powers { display:flex; flex-wrap:wrap; gap:4px; } .statecraft-powers h3 { width:100%; margin:0; } .statecraft-power { flex:1 0 95px; } }
+@media(max-width:767px) { .game-board .map-frame { margin:0 0 8px; } .statecraft-power small { display:none; } .game-board .panel-orders > .bar { position:sticky; bottom:0; z-index:2; background:#20334e; } .game-board .panel-orders > .bar button { min-height:44px; } }
