@@ -345,9 +345,11 @@ export class Page extends React.Component {
     //// Render method.
 
     render() {
-        const successMessage = this.state.success || '-';
-        const infoMessage = this.state.info || '-';
-        const errorMessage = this.state.error || '-';
+        const boardMessage = message => this.getName()?.startsWith('game: ') && message
+            ? message.replace(/^\([^)]*\) /, '') : message;
+        const successMessage = boardMessage(this.state.success) || '-';
+        const infoMessage = boardMessage(this.state.info) || '-';
+        const errorMessage = boardMessage(this.state.error) || '-';
         return (
             <PageContext.Provider value={this}>
                 <div className="page container-fluid" id={this.state.contentName}>

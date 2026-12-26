@@ -1,0 +1,118 @@
+/* The standard board uses a pale territory tint and a darker piece for each power. */
+.game-board { --ink:#233848; --teal:#126862; --line:#c8d2d6; color:var(--ink); }
+.page:has(.game-board) { background:#f1f4f5; min-height:100vh; padding:0 16px; }
+.page:has(.game-board) .top-msg { position:static; font-size:13px; z-index:3; border:0; }
+.page:has(.game-board) .no-msg { display:none; }
+.page:has(.game-board) .with-msg { max-width:100%; flex:auto; }
+.game-board .austria, .game-board .unitaustria { --land:#f1a798; --piece:#c63530; }
+.game-board .england, .game-board .unitengland { --land:#b8ade6; --piece:#6547ae; }
+.game-board .france, .game-board .unitfrance { --land:#92c4ee; --piece:#176bb6; }
+.game-board .germany, .game-board .unitgermany { --land:#b4aaa3; --piece:#494443; }
+.game-board .italy, .game-board .unititaly { --land:#9dd1a2; --piece:#218350; }
+.game-board .russia, .game-board .unitrussia { --land:#f7f8f8; --piece:#e5e8f1; }
+.game-board .turkey, .game-board .unitturkey { --land:#f9db80; --piece:#e1a420; }
+.SvgStandard #MapLayer rect { fill:#586364; }
+.SvgStandard #MapLayer path { stroke:#535d5a; stroke-width:1.5; fill:var(--land,#f1e6c9); stroke-linejoin:round; }
+.SvgStandard #MapLayer .water, .SvgStandard .currentnoterect { fill:#b9dce7; }
+.SvgStandard #MapLayer .impassable { fill:#737f79; }
+.SvgStandard #MapLayer .neutral { fill:#d5d0bc; }
+.SvgStandard #MapLayer .provinceRed { fill:#f78c72; }
+.SvgStandard #MapLayer .provinceBlue { fill:#77bbee; }
+.SvgStandard #MapLayer .provinceGreen { fill:#8adeac; }
+.SvgStandard #BriefLabelLayer text {
+    font:600 22px Arial,sans-serif;
+    fill:#263838; stroke:#fff; stroke-width:2.5; stroke-opacity:.62; paint-order:stroke;
+}
+.SvgStandard #BriefLabelLayer text.labeltext18 { font-size:17px; }
+.SvgStandard .counter { fill:var(--piece); fill-opacity:1; stroke:#182835; stroke-width:3; stroke-linejoin:round; }
+.SvgStandard .army-mark { fill:none; stroke:white; stroke-width:3.6; }
+.SvgStandard .unitrussia .army-mark { stroke:#384654; }
+.SvgStandard #SupplyCenterLayer { fill:#283333; }
+.SvgStandard #MouseLayer :is(path,polygon):hover { cursor:pointer; }
+.SvgStandard .currentphasetext, .SvgStandard .currentnotetext { display:none; }
+
+.game-board > .title.row {
+    margin:0 -16px; padding:7px 16px; align-items:center; color:white;
+    background:#203442; border:none; gap:6px;
+}
+.game-board .title > .col { padding:0; display:flex; align-items:center; gap:18px; }
+.game-board .title > .col > strong { font: bold 22px Georgia,serif; }
+.game-board .title .col-sm-1 { flex:0 1 auto; width:auto; max-width:44%; padding:0; }
+.game-board .title .dropdown-toggle { background:transparent; border:1px solid #647985; padding:4px 9px; }
+.game-board .title .dropdown-toggle u { text-decoration:none; }
+.game-board .title .form-current-power { margin:0; display:flex; gap:12px; font-size:14px; }
+.game-board .title .power-name { width:auto; margin:0; color:#b3e4db; font-size:13px; letter-spacing:1px; }
+.game-board .title .custom-control { margin:0; }
+.game-board .board-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px 0; }
+.board-header summary { font-weight:650; }
+.board-details { overflow-wrap:anywhere; font-size:13px; padding:6px 0; }
+.board-status { font-size:12px; margin-left:10px; text-transform:uppercase; color:var(--teal); }
+.center-counts { display:flex; flex-wrap:wrap; gap:3px; }
+.center-counts span { background:var(--land,#dae4eb); padding:4px 8px; font-size:12px; border-radius:3px; text-align:center; }
+.game-board > .tabs > .tabs-bar { justify-content:flex-start !important; margin-bottom:10px !important; border-color:var(--line); }
+.game-board .nav-link { color:#3e5766; cursor:pointer; }
+.game-board .nav-link.active { font-weight:600; color:var(--teal); border-top:3px solid var(--teal); }
+.game-board .map-frame { border:1px solid #869aa1; background:#b9dce7; }
+.game-board .map-controls { border-radius:0; }
+.game-board .panel-orders { background:white; border:1px solid var(--line); border-radius:5px; overflow:hidden; }
+.orders-heading { background:#304a59; color:#fff; display:flex; justify-content:space-between; padding:10px 14px; font-size:14px; letter-spacing:.06em; }
+.panel-orders .orders-heading + div { padding:12px; margin:0 !important; font-size:14px; }
+.game-board .power-actions-form { display:flex; gap:5px; margin:8px 0; flex-wrap:wrap; }
+.game-board .power-actions-form .form-check-inline { margin:0; border-radius:4px; padding:0; background:#edf1f3; }
+.game-board .power-actions-form .form-check-input { position:absolute; opacity:0; }
+.game-board .form-check-inline:has(:focus-visible) { outline:2px solid #3388ee; }
+.game-board .power-actions-form .form-check-label { display:flex; align-items:center; padding:7px 9px; cursor:pointer; text-transform:capitalize; }
+.game-board .power-actions-form .form-check-inline:has(:checked) { color:white; background:var(--teal); box-shadow:none; }
+.game-board .panel-orders .btn { font-size:14px; text-transform:capitalize; margin:0; }
+.game-board .panel-orders .btn-primary { background:var(--teal); border-color:var(--teal); }
+.game-board .power-actions-form > button { background:white; border-color:#bdc9cd; color:#354c59; }
+.draw-controls summary { padding:9px; cursor:pointer; }
+.draw-controls[open] { width:100%; }
+.game-board .panel-orders > .bar { display:flex; flex-wrap:wrap; gap:6px; border:solid var(--line); border-width:1px 0; }
+.game-board .panel-orders > .bar > strong { display:none; }
+.game-board .panel-orders > .bar button { flex:auto; }
+.game-board .panel-orders .table-responsive { padding:0 10px; font-size:14px; }
+.game-board .panel-orders .orders { padding:8px; }
+@media (min-width: 960px) {
+    #tab-current-phase > .row { display:grid; grid-template-columns:minmax(0, 1fr) clamp(335px, 29vw, 450px); gap:14px; margin:0; }
+    #tab-current-phase > .row > div { padding:0; min-width:0; }
+}
+@media (max-width: 767px) {
+    .game-board > .title.row { padding:3px 10px; }
+    .game-board .title > .col { gap:9px; }
+    .game-board .title > .col > strong { font-size:18px; }
+    .game-board .title .dropdown-toggle { font-size:13px; max-width:105px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .game-board .title .form-current-power { font-size:12px; gap:7px; }
+    .game-board .board-header { padding:8px 0; gap:5px; font-size:15px; }
+    .center-counts { width:100%; gap:2px; }
+    .center-counts span { flex:auto; padding:5px 1px; font-size:11px; }
+    .game-board > .tabs > .tabs-bar { margin-bottom:5px !important; }
+    .game-board > .tabs > .tabs-bar .action { flex:1; text-align:center; }
+    .game-board .map-frame { margin:0 -15px 8px; }
+    .game-board .map-controls { padding:0 6px; background:#304a59; }
+    .game-board .map-controls button { background:transparent; color:white; font-size:17px; }
+    .game-board .panel-orders { margin:0 -10px; }
+    .game-board .orders-heading { padding:6px 10px; }
+    .panel-orders .orders-heading + div { padding:6px 9px; }
+    .game-board .power-actions-form { margin:4px 0; }
+}
+.game-board { padding:0; }
+.game-board .title > .col > strong { white-space:nowrap; }
+.game-board #current-map { position:relative; }
+.game-board #current-map svg.order-targets { position:absolute; inset:0; pointer-events:none; }
+.game-board .map-scroll { position:relative; }
+.game-board .title .custom-control-label { cursor:pointer; }
+.game-board .title .custom-control-label::before,
+.game-board .title .custom-control-label::after { top:0; }
+@media (max-width: 767px) {
+    .game-board .map-frame { margin:0 -16px 8px; }
+    .game-board .title > .col { flex-wrap:wrap; gap:6px; }
+    .game-board .title .dropdown-toggle { max-width:87px; }
+    .game-board .title .form-current-power { gap:6px; }
+    .game-board .title #current-power { width:90px; margin:0; font-size:12px; }
+    .game-board .title .custom-control { display:flex; align-items:center; }
+    .game-board .map-controls { height:44px; }
+    .game-board .map-controls span { font-size:13px; }
+    .game-board .panel-orders { margin:0 -9px; }
+    .game-board .power-actions-form .form-check-label { padding:5px 7px; }
+}

@@ -15,6 +15,7 @@
 //  with this program.  If not, see <https://www.gnu.org/licenses/>.
 // ==============================================================================
 import React from "react";
+import {Coordinates as standardCoordinates} from "../standard/SvgStandardMetadata";
 import {ARMY, FLEET} from "./common";
 import PropTypes from "prop-types";
 
@@ -29,6 +30,17 @@ export class Unit extends React.Component {
         const symbol = unit_type === 'F' ? FLEET : ARMY;
         const loc_x = Coordinates[loc][dislogged_type][0];
         const loc_y = Coordinates[loc][dislogged_type][1];
+        if (Coordinates === standardCoordinates && !this.props.isDislodged) {
+            const fleet = unit_type === 'F';
+            return (
+                <g transform={`translate(${Number(loc_x) + 20} ${Number(loc_y) + 20})`}
+                   className={`counter unit${this.props.powerName.toLowerCase()}`} id={`unit_${loc}`}>
+                    <title>{this.props.powerName} {fleet ? 'fleet' : 'army'} · {loc}</title>
+                    {fleet ? <path d="M-24 0 H-15 V-9 H-6 V-17 H3 V-9 H12 V-4 H24 L15 12 H-16 Z"/> :
+                        <g><circle r="17"/><path className="army-mark" d="M-8 -8 L8 8 M-8 8 L8 -8"/></g>}
+                </g>
+            );
+        }
         return (
             <use href={`#${this.props.isDislodged ? 'Dislodged' : ''}${symbol}`}
                  x={loc_x}

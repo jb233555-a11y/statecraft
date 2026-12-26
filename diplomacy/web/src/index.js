@@ -26,3 +26,4 @@ import './index.css';
 // ========================================
 
 ReactDOM.render(<Page/>, document.getElementById('root'));
+import './gui/pages/board.css';

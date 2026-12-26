@@ -26,6 +26,8 @@ import {PowerOrderCreationForm} from "../forms/power_order_creation_form";
 import {MessageForm} from "../forms/message_form";
 import {UTILS} from "../../diplomacy/utils/utils";
 import {Message} from "../../diplomacy/engine/message";
+import {OrderTargets} from "../components/order_targets";
+import {BoardHeader, phaseLabel} from "../components/board_header";
 import {MapViewport} from "../components/map_viewport";
 import {PowerOrders} from "../components/power_orders";
 import {MessageView} from "../components/message_view";
@@ -351,7 +353,8 @@ export class ContentGame extends React.Component {
         if (this.networkGameIsDisplayed(networkGame)) {
             const msg = `Game (${networkGame.local.game_id}) received notification ${notification.name}.`;
             this.reloadDeadlineTimer(networkGame);
-            return this.forceUpdate().then(() => this.getPage().info(msg));
+            Diplog.info(msg);
+            return this.forceUpdate();
         }
         return noPromise();
     }
@@ -374,7 +377,7 @@ export class ContentGame extends React.Component {
         }
     }
 
-    notifiedGamePhaseUpdated(networkGame, notification) {
+    notifiedGamePhaseUpdated(networkGame) {
         return networkGame.getAllPossibleOrders()
             .then(allPossibleOrders => {
                 networkGame.local.setPossibleOrders(allPossibleOrders);
@@ -383,7 +386,7 @@ export class ContentGame extends React.Component {
                     this.reloadDeadlineTimer(networkGame);
                     return this.setState({orders: null, messageHighlights: {}, orderBuildingPath: []})
                         .then(() => this.getPage().info(
-                            `Game update (${notification.name}) to ${networkGame.local.phase}.`));
+                            phaseLabel(networkGame.local.phase)));
                 }
             })
             .catch(error => this.getPage().error('Error when updating possible orders: ' + error.toString()));
@@ -1022,6 +1025,8 @@ export class ContentGame extends React.Component {
                      orders={orders}
                      onSelectLocation={this.onSelectLocation}
                      onSelectVia={this.onSelectVia}/>
+                {Map === SvgStandard && orderPath.length > 0 &&
+                    <OrderTargets tree={gameEngine.ordersTree} type={orderType} path={orderPath}/>}
             </MapViewport>
         );
     }
@@ -1190,6 +1195,10 @@ export class ContentGame extends React.Component {
                     <div className={'col-xl'}>
                         {/* Orders. */}
                         <div className={'panel-orders mb-4'}>
+                            <div className="orders-heading">
+                                <strong>{powerName}</strong>
+                                <span aria-live="polite">{orderPath.length ? orderPath.join(' → ') : 'Orders'}</span>
+                            </div>
                             {currentTabOrderCreation ? <div className="mb-4">{currentTabOrderCreation}</div> : ''}
                             <PowerOrdersActionBar
                                 onReset={this.reloadServerOrders}
@@ -1253,8 +1262,8 @@ export class ContentGame extends React.Component {
         tabTitles.push('Messages');
         if (controllablePowers.length && phaseType && !engine.isObserverGame()) {
             hasTabCurrentPhase = true;
-            tabNames.push('current_phase');
-            tabTitles.push('Current');
+            tabNames.unshift('current_phase');
+            tabTitles.unshift('Orders');
         }
         if (!tabNames.length) {
             // This should never happen, but let's display this message.
@@ -1262,7 +1271,7 @@ export class ContentGame extends React.Component {
                 <div className={'no-data'}>No data in this game!</div>
             </main>;
         }
-        const mainTab = this.state.tabMain && tabNames.includes(this.state.tabMain) ? this.state.tabMain : tabNames[tabNames.length - 1];
+        const mainTab = this.state.tabMain && tabNames.includes(this.state.tabMain) ? this.state.tabMain : (hasTabCurrentPhase ? 'current_phase' : 'messages');
 
         const currentPowerName = this.state.power || (controllablePowers.length && controllablePowers[0]);
         let currentPower = null;
@@ -1301,11 +1310,14 @@ export class ContentGame extends React.Component {
                 <div className="custom-control custom-control-inline custom-checkbox">
                     <input className="custom-control-input" id="show-abbreviations" type="checkbox"
                            checked={this.state.showAbbreviations} onChange={this.onChangeShowAbbreviations}/>
-                    <label className="custom-control-label" htmlFor="show-abbreviations">Show abbreviations</label>
+                    <label className="custom-control-label" htmlFor="show-abbreviations">Labels</label>
                 </div>
             </form>
         );
 
+        const nextChoices = orderBuildingType && this.state.orderBuildingPath.length
+            ? UTILS.javascript.getTreeValue(engine.ordersTree, [orderBuildingType, ...this.state.orderBuildingPath])
+            : null;
         const currentTabOrderCreation = hasTabCurrentPhase && (
             <div>
                 <PowerOrderCreationForm orderType={orderBuildingType}
@@ -1318,7 +1330,7 @@ export class ContentGame extends React.Component {
                                         power={currentPower}/>
                 {(allowedPowerOrderTypes.length && (
                     <span>
-                                <strong>Orderable locations</strong>: {orderTypeToLocs[orderBuildingType].join(', ')}
+                                <strong>{nextChoices ? 'Next' : 'Available'}</strong>: {(nextChoices || orderTypeToLocs[orderBuildingType]).join(', ')}
                             </span>
                 ))
                 || (<strong>&nbsp;No orderable location.</strong>)}
@@ -1338,14 +1350,15 @@ export class ContentGame extends React.Component {
         );
 
         return (
-            <main>
+            <main className="game-board">
                 <Helmet>
                     <title>{title} | Diplomacy</title>
                 </Helmet>
-                <Navigation title={title}
+                <Navigation title="Statecraft"
                             afterTitle={navAfterTitle}
                             username={page.channel.username}
                             navigation={navigation}/>
+                <BoardHeader game={engine} details={title}/>
                 <Tabs menu={tabNames} titles={tabTitles} onChange={this.onChangeMainTab} active={mainTab}>
                     {/* Tab Phase history. */}
                     {(hasTabPhaseHistory && mainTab === 'phase_history' && this.renderTabResults(mainTab === 'phase_history', engine)) || ''}
