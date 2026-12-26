@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: statecraft
+    runtime: python
+    plan: free
+    branch: master
+    autoDeployTrigger: commit
+    buildCommand: pip install -r requirements.txt && npm --prefix diplomacy/web ci --include=dev && npm --prefix diplomacy/web run build
+    startCommand: python -m diplomacy.server.hosted
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: NODE_VERSION
+        value: "22.16.0"

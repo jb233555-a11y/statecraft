@@ -129,3 +129,4 @@ data
 
 # Tensorboard
 events.out.*
+/hosted-data/

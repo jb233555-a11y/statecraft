@@ -31,6 +31,6 @@ start_service 3000 web npm --prefix diplomacy/web start -- --host 0.0.0.0
 
 # One local bot client per container. External clients can take its place.
 if [[ ${STATECRAFT_BOTS:-1} == 1 ]]; then
-  nohup flock -n /tmp/statecraft/bots.lock python .devcontainer/bots.py \
+  nohup flock -n /tmp/statecraft/bots.lock python -m diplomacy.server.bots \
     >> /tmp/statecraft/bots.log 2>&1 < /dev/null &
 fi
