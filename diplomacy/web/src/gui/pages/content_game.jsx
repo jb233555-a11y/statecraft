@@ -1222,6 +1222,10 @@ export class ContentGame extends React.Component {
                                 onProcess={(!this.props.data.isPlayerGame()
                                     && this.props.data.observer_level === STRINGS.MASTER_TYPE) ?
                                     this.onProcessGame : null}/>
+                            <div className="statecraft-turn-status" style={{padding: '12px', background: '#14253d', color: '#f4e6bf'}}>
+                                <strong>{orderedPowers.filter(p => p.name !== powerName && p.order_is_set > 0).length} / {orderedPowers.filter(p => p.name !== powerName).length} opponents have orders</strong>
+                                <div style={{marginTop: '6px'}}>Submit your orders and turn off Wait to advance when everyone is ready.</div>
+                            </div>
                             <div className={'orders'}>{this.renderOrders(this.props.data, powerName)}</div>
                             <div className={'table-responsive'}>
                                 <Table className={'table table-striped table-sm'}
@@ -1366,6 +1370,7 @@ export class ContentGame extends React.Component {
 
         return (
             <main className="game-board">
+                <style>{` .game-board .panel-orders .orders, .game-board .panel-orders .orders * { color: #e7edf5; } .game-board .panel-orders .orders .bg-light, .game-board .panel-orders .orders .list-group-item, .game-board .panel-orders .orders tr { background: #20334b; color: #e7edf5; } .game-board .panel-orders .orders a { color: #f4e6bf; } .game-board .panel-orders .table-striped tbody tr:nth-of-type(odd) { background: #20334b; } .game-board .panel-orders caption { color: #cbd5e1; } @media(max-width: 600px) { .game-board .panel-orders .btn { padding: .45rem .65rem; font-size: .9rem; min-height: 44px; } } `}</style>
                 <Helmet>
                     <title>{title} | Statecraft</title>
                 </Helmet>
