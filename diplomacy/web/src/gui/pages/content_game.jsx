@@ -1252,6 +1252,12 @@ export class ContentGame extends React.Component {
         const engine = this.props.data;
         const title = ContentGame.gameTitle(engine);
         const navigation = [
+            ['Invite friends', () => {
+                const invite = 'Join my Statecraft campaign: ' + engine.game_id + '\n' + window.location.origin + '\nCreate an account, find this game in the lobby, and enter the game password if required.';
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(invite).then(() => page.success('Invitation copied. Share the game password separately.')).catch(() => window.prompt('Copy invitation', invite));
+                } else window.prompt('Copy invitation', invite);
+            }],
             ['Help', () => page.dialog(onClose => <Help onClose={onClose}/>)],
             ['Load a game from disk', page.loadGameFromDisk],
             ['Save game to disk', () => saveGameToDisk(engine, page.error)],
