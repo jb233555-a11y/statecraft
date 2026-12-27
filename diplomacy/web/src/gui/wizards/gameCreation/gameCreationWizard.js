@@ -33,7 +33,7 @@ export class GameCreationWizard extends React.Component {
             game_id: UTILS.createGameID(this.props.username),
             power_name: null,
             n_controls: -1,
-            deadline: 0,
+            deadline: 5 * 24 * 60 * 60,
             registration_password: '',
 
             map: Maps[0].variants[0],
