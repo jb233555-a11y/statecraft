@@ -83,6 +83,14 @@ async def main():
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(sig, stop.set)
+    # Register saved human campaigns without automatically running unattended bot-only games.
+    for game_id in list(server.get_game_indices()):
+        try:
+            saved = server.load_game(game_id)
+            if saved.is_game_active and saved.get_expected_controls_count() > 0:
+                server.register_dummy_power_names(saved)
+        except Exception:
+            LOGGER.warning('Could not register a saved campaign for bots')
     bot = asyncio.ensure_future(play(bot_password, private_port))
     stopping = asyncio.create_task(stop.wait())
     try:
