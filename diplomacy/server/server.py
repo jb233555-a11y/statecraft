@@ -570,8 +570,8 @@ class Server:
             :param server_game: server game to check
             :type server_game: ServerGame
         """
-        if server_game.map.root_map != 'standard':
-            # Bot does not currently support other maps.
+        if server_game.map.root_map not in ('standard', 'ancmed'):
+            # Local legal-order bots support Classic and Ancient Mediterranean.
             return
         dummy_power_names = []
         if server_game.is_game_active or server_game.is_game_paused:
