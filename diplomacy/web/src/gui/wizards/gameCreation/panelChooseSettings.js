@@ -27,6 +27,7 @@ const DEADLINES = [
     [60 * 30, '30 min'],
     [60 * 60 * 2, '2 hrs'],
     [60 * 60 * 24, '24 hrs'],
+    [60 * 60 * 24 * 5, '5 days (120 hours)'],
 ];
 
 export class PanelChooseSettings extends React.Component {
@@ -63,7 +64,7 @@ export class PanelChooseSettings extends React.Component {
                 <div>
                     <form>
                         <div className="form-group row align-items-center mb-2">
-                            <label className="col-md col-form-label" htmlFor="deadline">Deadline</label>
+                            <label className="col-md col-form-label" htmlFor="deadline">Time per phase</label>
                             <div className="col-md">
                                 <select id="deadline" className="custom-select custom-select-sm"
                                         value={this.props.params.deadline}
@@ -75,13 +76,13 @@ export class PanelChooseSettings extends React.Component {
                             </div>
                         </div>
                         <div className="form-group row mb-2">
-                            <label className="col-md col-form-label" htmlFor="registration-password">Login
+                            <label className="col-md col-form-label" htmlFor="registration-password">Private game
                                 password</label>
                             <div className="col-md">
                                 <input type="password" className="form-control form-control-sm"
                                        id="registration-password"
                                        value={this.props.params.registration_password}
-                                       onChange={this.onSetRegistrationPassword} placeholder="(no password)"/>
+                                       onChange={this.onSetRegistrationPassword} placeholder="Share with invited friends"/>
                             </div>
                         </div>
                         <div className="form-group row mb-2">
@@ -110,7 +111,7 @@ export class PanelChooseSettings extends React.Component {
                     <div className="col-sm">
                         <button type="button" className="btn btn-success btn-sm btn-block inline"
                                 onClick={() => this.props.forward()}>
-                            <strong>create the game</strong>
+                            <strong>Create campaign</strong>
                         </button>
                     </div>
                 </div>
