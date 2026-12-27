@@ -214,3 +214,10 @@
  .statecraft-powers h3 { display:none; }
  .statecraft-power { flex:1 0 70px; padding:4px; }
 }
+
+/* Ancient Mediterranean legend colors, matching the map territories. */
+.statecraft-powers .statecraft-power:nth-child(1 of .statecraft-power) .statecraft-power-dot { background:#3659cc; }
+.statecraft-powers .statecraft-power:nth-child(2 of .statecraft-power) .statecraft-power-dot { background:#b7a51b; }
+.statecraft-powers .statecraft-power:nth-child(3 of .statecraft-power) .statecraft-power-dot { background:#27842b; }
+.statecraft-powers .statecraft-power:nth-child(4 of .statecraft-power) .statecraft-power-dot { background:#808080; }
+.statecraft-powers .statecraft-power:nth-child(5 of .statecraft-power) .statecraft-power-dot { background:#a56c62; }
