@@ -1199,7 +1199,7 @@ export class ContentGame extends React.Component {
                                     const units = power.units || [];
                                     return <div key={name} className={'statecraft-power ' + name.toLowerCase() + (name === powerName ? ' selected' : '')}>
                                         <span className="statecraft-power-dot"/>
-                                        <span>{name}<small>{units.filter(unit => unit.startsWith('A ')).length} armies · {units.filter(unit => unit.startsWith('F ')).length} fleets</small></span>
+                                        <span>{name}<small>{power.order_is_set > 0 ? (power.wait ? "Orders saved" : "Ready") : "Awaiting orders"} · </small><small>{units.filter(unit => unit.startsWith('A ')).length} armies · {units.filter(unit => unit.startsWith('F ')).length} fleets</small></span>
                                         <b title="Supply centers">{power.centers.length}</b>
                                     </div>;
                                 })}
@@ -1214,7 +1214,8 @@ export class ContentGame extends React.Component {
                                 <strong>{powerName}</strong>
                                 <span aria-live="polite">{orderPath.length ? orderPath.join(' → ') : 'Orders'}</span>
                             </div>
-                            {currentTabOrderCreation ? <div className="mb-4">{currentTabOrderCreation}</div> : ''}
+                            {currentTabOrderCreation ? <div className="mb-2 statecraft-order-tools">{currentTabOrderCreation}</div> : ''}
+                            {engine.client && engine.isPlayerGame() && <button type="button" className="btn btn-success btn-block mb-2" onClick={this.setOrders}>Submit orders</button>}
                             <PowerOrdersActionBar
                                 onReset={this.reloadServerOrders}
                                 onDeleteAll={this.onRemoveAllCurrentPowerOrders}
@@ -1224,16 +1225,16 @@ export class ContentGame extends React.Component {
                                     this.onProcessGame : null}/>
                             <div className="statecraft-turn-status" style={{padding: '12px', background: '#14253d', color: '#f4e6bf'}}>
                                 <strong>{orderedPowers.filter(p => p.name !== powerName && p.order_is_set > 0).length} / {orderedPowers.filter(p => p.name !== powerName).length} opponents have orders</strong>
-                                <div style={{marginTop: '6px'}}>Submit your orders and turn off Wait to advance when everyone is ready.</div>
+                                <div style={{marginTop: '6px'}}>Save or revise orders before the deadline. Turn off Wait only if you want early adjudication.</div>
                             </div>
                             <div className={'orders'}>{this.renderOrders(this.props.data, powerName)}</div>
-                            <div className={'table-responsive'}>
+                            <details><summary>Detailed player status</summary><div className={'table-responsive'}>
                                 <Table className={'table table-striped table-sm'}
                                        caption={'Powers info'}
                                        columns={TABLE_POWER_VIEW}
                                        data={orderedPowers}
                                        wrapper={PowerView.wrap}/>
-                            </div>
+                            </div></details>
                         </div>
                     </div>
                 </Row>
@@ -1275,10 +1276,10 @@ export class ContentGame extends React.Component {
         if (engine.state_history.size()) {
             hasTabPhaseHistory = true;
             tabNames.push('phase_history');
-            tabTitles.push('Results');
+            tabTitles.push('History');
         }
         tabNames.push('messages');
-        tabTitles.push('Messages');
+        tabTitles.push('Press');
         if (controllablePowers.length && phaseType && !engine.isObserverGame()) {
             hasTabCurrentPhase = true;
             tabNames.unshift('current_phase');
@@ -1370,7 +1371,7 @@ export class ContentGame extends React.Component {
 
         return (
             <main className="game-board">
-                <style>{` .game-board .panel-orders .orders, .game-board .panel-orders .orders * { color: #e7edf5; } .game-board .panel-orders .orders .bg-light, .game-board .panel-orders .orders .list-group-item, .game-board .panel-orders .orders tr { background: #20334b; color: #e7edf5; } .game-board .panel-orders .orders a { color: #f4e6bf; } .game-board .panel-orders .table-striped tbody tr:nth-of-type(odd) { background: #20334b; } .game-board .panel-orders caption { color: #cbd5e1; } @media(max-width: 600px) { .game-board .panel-orders .btn { padding: .45rem .65rem; font-size: .9rem; min-height: 44px; } } `}</style>
+                <style>{` .game-board .statecraft-battlefield { display:flex; flex-direction:column; } .game-board .statecraft-powers { order:2; width:100%; display:flex; flex-wrap:wrap; gap:6px; } .game-board .statecraft-powers h3 { width:100%; } .game-board .statecraft-power { flex:1 1 120px; } .game-board .statecraft-order-tools { font-size:.9rem; } .game-board .panel-orders .orders, .game-board .panel-orders .orders * { color: #e7edf5; } .game-board .panel-orders .orders .bg-light, .game-board .panel-orders .orders .list-group-item, .game-board .panel-orders .orders tr { background: #20334b; color: #e7edf5; } .game-board .panel-orders .orders a { color: #f4e6bf; } .game-board .panel-orders .table-striped tbody tr:nth-of-type(odd) { background: #20334b; } .game-board .panel-orders caption { color: #cbd5e1; } @media(max-width: 600px) { .game-board .panel-orders .btn { padding: .45rem .65rem; font-size: .9rem; min-height: 44px; } } `}</style>
                 <Helmet>
                     <title>{title} | Statecraft</title>
                 </Helmet>
