@@ -27,3 +27,7 @@ import './index.css';
 
 ReactDOM.render(<Page/>, document.getElementById('root'));
 import './gui/pages/board.css';
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => console.warn('App installation unavailable')));
+}
