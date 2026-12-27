@@ -46,6 +46,10 @@ class MapInfo {
 }
 
 export const Maps = [
+    new MapInfo('ancmed', 'Ancient Mediterranean', [
+        new VariantInfo('ancmed', 'Classic campaign'),
+        new VariantInfo('ancmed_age_of_empires', 'Age of empires')
+    ]),
     new MapInfo('standard', 'Standard', [
         new VariantInfo('standard', 'Classic Diplomacy'),
         new VariantInfo('standard_advisor', 'Classic – The Advisor'),
@@ -54,10 +58,6 @@ export const Maps = [
         new VariantInfo('standard_fleet_rome', 'Fleet at Rome'),
         new VariantInfo('standard_france_austria', 'France VS Austria'),
         new VariantInfo('standard_germany_italy', 'Germany VS Italy')
-    ]),
-    new MapInfo('ancmed', 'Ancient Mediterranean', [
-        new VariantInfo('ancmed', 'Default'),
-        new VariantInfo('ancmed_age_of_empires', 'Age of empires')
     ]),
     new MapInfo('modern', 'Modern'),
     new MapInfo('pure', 'Pure'),
