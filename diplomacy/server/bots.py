@@ -17,10 +17,24 @@ def choose_orders(game, name):
         power = game.get_power(name)
         locations = locations[:abs(len(power.centers) - len(power.units))]
     orders = []
+    destinations = set()
+    owned = set(game.get_power(name).centers)
+    centers = set(game.map.scs)
     for location in locations:
         options = possible[location]
         preferred = [order for order in options
                      if ' - ' in order or ' R ' in order or order.endswith(' B')]
+        if game.get_current_phase().endswith('M'):
+            moves = [order for order in options if len(order.split()) == 4 and order.split()[2] == '-']
+            if moves:
+                def score(order):
+                    target = order.split()[3].split('/')[0]
+                    return (4 if target in centers and target not in owned else 0) - (6 if target in destinations else 0) + random.random()
+                chosen = max(moves, key=score)
+                destinations.add(chosen.split()[3].split('/')[0])
+                orders.append(chosen)
+                continue
+            preferred = [order for order in options if order.endswith(' H')]
         if preferred or options:
             orders.append(random.choice(preferred or list(options)))
     return orders
