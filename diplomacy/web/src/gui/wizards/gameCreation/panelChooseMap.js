@@ -34,7 +34,8 @@ export class PanelChooseMap extends React.Component {
             standard: 'Seven powers compete for Europe in 1901.',
             standard_advisor: 'Classic Europe with the Advisor portrait and a fleet in Rome.',
             standard_fleet_rome: 'Classic rules with an Italian fleet in Rome.',
-            ancmed: 'Five ancient civilizations compete for the Mediterranean.',
+            ancmed: 'Rome, Carthage, Greece, Egypt and Persia · 34 supply centers · Spring 1.',
+            ancmed_age_of_empires: 'Five ancient powers with alternative starting conditions.',
             modern: 'Ten powers compete in Europe in 1994.',
             pure: 'A compact seven-power strategic contest.'
         };
