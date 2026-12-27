@@ -6,3 +6,5 @@ tornado>=5.0
 tqdm
 ujson
 psycopg[binary]>=3.2,<4
+resend>=2.61.2,<3
+email-validator>=2,<3

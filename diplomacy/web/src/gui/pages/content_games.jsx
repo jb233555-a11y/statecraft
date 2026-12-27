@@ -15,6 +15,7 @@
 //  with this program.  If not, see <https://www.gnu.org/licenses/>.
 // ==============================================================================
 import React from "react";
+import PhaseEmail from "./phase_email";
 import {Tabs} from "../components/tabs";
 import {Table} from "../components/table";
 import {FindForm} from "../forms/find_form";
@@ -136,6 +137,7 @@ export class ContentGames extends React.Component {
                 <Navigation title={title} afterTitle={this.gameCreationButton()}
                             username={page.channel.username} navigation={navigation}/>
                 <section className="statecraft-lobby-intro"><h1>Campaign headquarters</h1><p>Resume a campaign or create a new one.</p></section>
+                <PhaseEmail key={page.channel.token} token={page.channel.token}/>
                 <Tabs menu={['find', 'my-games']} titles={['Find', 'My Games']}
                       onChange={this.changeTab} active={tab}>
                     {tab === 'find' ? (

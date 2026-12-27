@@ -405,10 +405,12 @@ class Server:
         """
         LOGGER.debug('Processing game %s (status %s).', server_game.game_id, server_game.status)
         previous_phase_data, current_phase_data, kicked_powers = server_game.process()
+        persisted = False
         self.save_game(server_game)
         if getattr(self, "store", None):
             try:
                 yield gen.convert_yielded(self.store.flush())
+                persisted = True
             except exceptions.ResponseException:
                 # Keep the scheduler alive. The store retains the pending snapshot.
                 LOGGER.exception('Could not persist processed phase')
@@ -436,6 +438,9 @@ class Server:
             return True
 
         # Game was processed normally.
+        if persisted and server_game.is_game_active and os.getenv("RESEND_API_KEY"):
+            from diplomacy.server.mail import notify_phase
+            IOLoop.current().spawn_callback(notify_phase, self, server_game, current_phase_data.name)
         # Send game updates to powers, observers and omniscient observers.
         yield notifier.notify_game_processed(server_game, previous_phase_data, current_phase_data)
 

@@ -21,15 +21,17 @@ from diplomacy.utils.jsonable import Jsonable
 
 class User(Jsonable):
     """ User class. """
-    __slots__ = ['username', 'password_hash']
+    __slots__ = ['username', 'password_hash', 'phase_email']
     model = {
         strings.USERNAME: str,
+        'phase_email': parsing.OptionalValueType(str),
         strings.PASSWORD_HASH: str
     }
 
     def __init__(self, **kwargs):
         self.username = None
         self.password_hash = None
+        self.phase_email = None
         super(User, self).__init__(**kwargs)
 
     def is_valid_password(self, password):

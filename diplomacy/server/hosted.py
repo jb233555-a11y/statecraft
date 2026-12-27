@@ -13,6 +13,7 @@ from tornado.web import Application, RequestHandler, StaticFileHandler
 
 from diplomacy import Server
 from diplomacy.server.bots import play
+from diplomacy.server.mail import EmailSettings
 from diplomacy.server.connection_handler import ConnectionHandler
 from diplomacy.utils import constants
 from diplomacy.utils.common import hash_password
@@ -74,6 +75,7 @@ async def main():
     private_port = int(os.environ.get('STATECRAFT_BOT_PORT', constants.DEFAULT_PORT))
     server.start(port=private_port, address='127.0.0.1')
     app = Application([
+        (r"/api/email", EmailSettings, {"server": server}),
         (r'/healthz', Health, {'server': server}),
         (r'/ws', ConnectionHandler, {'server': server}),
         (r'/(.*)', StaticFileHandler, {'path': str(build), 'default_filename': 'index.html'}),
