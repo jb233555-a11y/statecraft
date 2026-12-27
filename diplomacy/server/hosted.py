@@ -88,7 +88,7 @@ async def main():
         try:
             saved = server.load_game(game_id)
             if saved.is_game_active and saved.get_expected_controls_count() > 0:
-                server.register_dummy_power_names(saved)
+                server.get_game(game_id)
         except Exception:
             LOGGER.warning('Could not register a saved campaign for bots')
     bot = asyncio.ensure_future(play(bot_password, private_port))
