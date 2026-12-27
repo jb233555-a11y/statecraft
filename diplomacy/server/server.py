@@ -912,7 +912,7 @@ class Server:
 
         # Create DAIDE TCP server
         daide_server = DaideServer(self, game_id)
-        daide_server.listen(port)
+        daide_server.listen(port, address='127.0.0.1')
         self.daide_servers[port] = daide_server
         LOGGER.info('DAIDE server running for game %s on port %d', game_id, port)
         return port
